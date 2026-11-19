@@ -92,5 +92,5 @@ pio device monitor         # log once a second + serial commands
 | Black shows as white                 | `TFT_INVERT`               |
 | Red and blue swapped                 | `TFT_BGR`                  |
 | Knob turns the wrong way             | `KNOB_REVERSE`             |
-| Garbled picture on long jumper wires | `TFT_SPI_HZ` to 20 MHz     |
+| Garbled picture on long jumper wires | lower `TFT_SPI_HZ`         |
 | RPM is double/half the real speed    | `FAN_PULSES_PER_REV`       |

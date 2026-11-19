@@ -61,7 +61,7 @@ constexpr bool     KNOB_REVERSE   = false;  // flip if clockwise slows the fan
 #endif
 
 constexpr uint8_t  TFT_ROTATION = 1;         // 1 or 3 = landscape; swap if upside down
-constexpr uint32_t TFT_SPI_HZ   = 40000000;  // drop to 20 MHz if long wires glitch
+constexpr uint32_t TFT_SPI_HZ   = 10000000;  // slow but safe on jumper wires; try 40 MHz later
 constexpr uint8_t  TFT_BRIGHTNESS = 255;
 
 #if TFT_PANEL == 7735
