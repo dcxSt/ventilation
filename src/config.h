@@ -50,7 +50,7 @@ constexpr uint32_t NO_TACH_AFTER_MS = 3000;
 constexpr uint8_t  KNOB_STEP      = 1;   // % per click
 constexpr uint8_t  KNOB_FAST_STEP = 5;   // % per click when spun quickly
 constexpr uint32_t KNOB_FAST_MS   = 60;  // clicks closer than this are "fast"
-constexpr bool     KNOB_REVERSE   = false;  // flip if clockwise slows the fan
+constexpr bool     KNOB_REVERSE   = true;   // flip if clockwise slows the fan
 
 // ---------------------------------------------------------------------------
 // Screen
