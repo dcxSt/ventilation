@@ -120,25 +120,34 @@ rm -f fab/fan-carrier-jlcpcb.zip && (cd fab/gerbers && zip -j ../fan-carrier-jlc
 
 ## Parts
 
-| Ref | Part | Notes |
+Small parts are surface-mount JLC **Basic** parts (no extended-part fee),
+so JLC can place them by machine. Connectors and U1 stay through-hole for
+strength.
+
+| Ref | Part | LCSC |
 | --- | --- | --- |
-| J1 | DC jack 5.5 x 2.1 mm, PCB right-angle: Same Sky (CUI) **PJ-002A** (LCSC C3096082) | Slots match its recommended layout. Generic "DC-005" jacks usually fit |
-| J2 | 2 x **female header 1x15**, 2.54 mm, 8.5 mm tall (e.g. Sullins PPTC151LFBN-RC) | Rows 25.4 mm apart |
-| J3 | **Right-angle female header 1x12**, 2.54 mm (Sullins PPTC121LGBN-RC, Pololu #2712) | The screen plugs in here |
-| J4 | **4-pin PC fan header**, Molex 47053-1000 | Keyed, so the fan can't go in backwards |
-| U1 | **Traco TSR 1-2450** (5 V, 1 A) | Or RECOM R-78E5.0-1.0, Mornsun K7805-1000R3. An LM7805 also fits but runs hot. **Printed face (with the pin-1 dot) towards D2**, pin 1 in the square pad marked IN. Backwards, it puts 12 V on the 5 V rail |
-| D1 | 1N5819 | Band = square pad |
-| D2 | 1N5817 | Band = square pad |
-| D3 | 3 mm green LED | Short leg = square pad |
-| C1 | 100 µF 35 V electrolytic, 8 mm, 3.5 mm leads | Long leg (+) = square pad. A 6.3 mm one fits with the leads bent |
-| C2 | 10 µF 50 V ceramic (X7R), radial, 5 mm lead spacing | |
-| C3, C5 | 47 µF 16 V electrolytic, 5 mm | Long leg (+) = square pad |
-| C4 | 22 µF 10 V ceramic (X5R/X7R), radial, 5 mm lead spacing | |
-| R1 | 10 kΩ ¼ W | |
-| R2 | 1 kΩ ¼ W | |
-| R3 | 100 Ω ¼ W | |
-| R4 | 2.2 kΩ ¼ W | |
-| H1–H4 | M3 screws + standoffs, at least 5 mm long | Use the same length under the screen module's 4 holes (8 standoffs total) |
+| R1 / R2 / R3 / R4 | 10k / 1k / 100 Ω / 2.2k, 0603 | C25804 / C21190 / C22775 / C4190 |
+| C2 | 10 µF 25 V, 0805 | C15850 |
+| C3, C4, C5 | 22 µF 25 V, 0805 | C45783 |
+| C1 | 100 µF 35 V SMD electrolytic, 6.3 x 7.7 mm | pick an in-stock one in JLC's BOM tool |
+| D1, D2 | SS34 Schottky, SMA (band = cathode) | C8678 |
+| D3 | green LED, 0805 | C2297 |
+| J1 | DC jack 5.5 x 2.1 mm, Same Sky PJ-002A | C3096082 |
+| J2 | 2 x female header 1x15, 2.54 mm, 8.5 mm tall, rows 25.4 mm apart | pick in JLC, or hand-solder |
+| J3 | right-angle female header 1x12, 2.54 mm | pick in JLC, or hand-solder |
+| J4 | 4-pin PC fan header, Molex 47053-1000 | pick in JLC, or hand-solder |
+| U1 | Traco TSR 1-2450 (or R-78E5.0-1.0 / K7805-1000R3). Printed face towards D2 | hand-solder if JLC doesn't stock it |
+| H1–H4 | M3 screws + standoffs ≥ 5 mm (same height under the screen module) | — |
+
+## Ordering assembled (JLCPCB)
+
+Upload `fab/fan-carrier-jlcpcb.zip`, turn on **PCB Assembly** (top side), then
+upload `fab/jlc-bom.csv` and `fab/jlc-cpl.csv`. In the BOM step, fill in parts
+that have no LCSC number, or untick them to solder yourself. Check every
+part's rotation in the placement preview before paying (diode bands, LED,
+C1's + side, J1/J4 facing the board edge). Through-hole parts JLC solders
+cost extra per joint; hand-soldering the connectors and U1 is the cheapest
+option.
 
 ## Building and first power-up
 
