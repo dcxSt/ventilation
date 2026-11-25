@@ -21,7 +21,12 @@ firmware doesn't change.
 - J3 is a 1x12 header position (2.54 mm) for your own header and ribbon cable
   to the screen module. Pin 1 (square pad) is GND, then VCC SCL SDA RES DC CS
   BLK A B PUSH KO, the same order as the module.
-- All routing is hand-placed: the bottom layer is almost all ground plane.
+- All routing is hand-placed: the bottom layer is mostly ground plane.
+- Nothing is on either copper layer under the DevKit's WiFi antenna (the end
+  past the EN and D23 pins, out to the board edge), because a ground plane
+  under it would detune it. It's a keepout zone in KiCad, so DRC flags
+  anything you route there. J3 and its ribbon sit to the right of it, and so
+  does the screen module in the case.
 - M3 mounting holes in the corners: (4, 4), (80, 4), (4, 54.5), (80, 54.5) mm.
 
 | File | What it is |

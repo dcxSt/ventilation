@@ -90,8 +90,8 @@ j4_y0        = 30.7;
 j4_y1        = 36.5;
 j4_plug_h    = 13.0;   // mated fan plug top above the PCB top
 // J3 1x12 2.54 mm header for the ribbon to the display module
-j3_x0        = 25.03;  // first pin centre, x (pin 1)
-j3_x1        = 52.97;  // last pin centre, x (pin 12)
+j3_x0        = 40.0;   // first pin centre, x (pin 1)
+j3_x1        = 67.94;  // last pin centre, x (pin 12)
 j3_y         = 54.5;   // pin row, y
 j3_pitch     = 2.54;
 j3_body_h    = 2.5;    // header plastic height

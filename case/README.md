@@ -151,7 +151,7 @@ prints the bevel it used on each side.
    4. Optional: fit the washer and M7 nut on the bushing from outside,
       finger-tight.
 4. **Ribbon:** plug the ribbon onto the module header first, then onto J3.
-   The ribbon runs straight, so **J3 pin 12 (x = 52.97, the right end in
+   The ribbon runs straight, so **J3 pin 12 (x = 67.94, the right end in
    KiCad) ends up on the module's left-most header pin** (seen from the screen
    side, with the header at the top). Check that this matches J3's pinout
    before you power up.
@@ -200,7 +200,7 @@ these were taken, so copy them again just before printing:
 | Measure | Parameter | Default |
 | --- | --- | --- |
 | Board outline, holes | `pcb_w`, `pcb_h`, `pcb_holes` | 84 x 58.5, 4 at (4,4) (80,4) (4,54.5) (80,54.5) |
-| J3 first/last pin x, row y | `j3_x0`, `j3_x1`, `j3_y` | 25.03, 52.97, 54.5 |
+| J3 first/last pin x, row y | `j3_x0`, `j3_x1`, `j3_y` | 40, 67.94, 54.5 |
 | USB connector centre x (centre of the DevKit) | `usb_x` | 23.3 |
 | DevKit outline incl. the USB-end overhang | `devkit_x0`/`x1`, `devkit_y0`/`y1` | 9..37.6, -2.5..51.6 |
 | Jack pin centre y; jack face past the board edge (F.Fab, negative = inside) | `jack_y`, `jack_overhang` | 16, -0.4 |
