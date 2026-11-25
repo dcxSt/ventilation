@@ -1,3 +1,11 @@
 .pio/
 .vscode/
 .DS_Store
+
+# KiCad local state and backups
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+\#auto_saved_files\#
+_autosave-*

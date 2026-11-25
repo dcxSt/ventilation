@@ -1,0 +1,19 @@
+* Behavioural models for fan-carrier-sim.kicad_sch (ngspice)
+
+* 7805-pinout 5 V switching module (TSR 1-2450 / R-78E): 5.0 V out once the
+* input is above ~7 V, falls with the input below that. Input current is the
+* output power over 85 % efficiency, so the 12 V rail sees a realistic load.
+.subckt REG5 vin gnd vout
+B1 vint gnd V = max(0, min(5.0, V(vin,gnd) - 2.0))
+Vsense vint vs 0
+R1 vs vout 0.05
+B2 vin gnd I = V(vout,gnd) * max(I(Vsense), 0) / max(V(vin,gnd), 6) / 0.85
+.ends REG5
+
+* AMS1117-3.3 on the DevKit: 3.3 V out with ~1.1 V dropout.
+.subckt LDO33 vin gnd vout
+B1 vint gnd V = max(0, min(3.3, V(vin,gnd) - 1.1))
+Vsense vint vs 0
+R1 vs vout 0.1
+B2 vin gnd I = max(I(Vsense), 0) + 5m * min(1, max(V(vin,gnd), 0) / 1.5)
+.ends LDO33
