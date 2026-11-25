@@ -5523,7 +5523,7 @@
 				)
 			)
 		)
-		(property "MPN" "2x female header 1x15, 2.54 mm, 8.5 mm tall (e.g. Sullins PPTC151LFBN-RC); 2nd one in the row that fits your board"
+		(property "MPN" "2x female header 1x15, 2.54 mm, 8.5 mm tall (e.g. Sullins PPTC151LFBN-RC), rows 25.4 mm apart"
 			(at 156.21 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -8143,7 +8143,7 @@
 			)
 		)
 	)
-	(text "Notes\n- J1: 12 V supply, 5.5 x 2.1 mm plug, centre positive. D1 drops ~0.4 V, so the fan sees ~11.6 V.\n- U1: any 7805-pinout part (1 VIN, 2 GND, 3 VOUT). Switching modules (TSR 1-2450,\n  R-78E5.0-1.0, K7805-1000R3) stay cool; an LM7805 works but runs hot. Keep total 5 V\n  capacitance under 220 uF (R-78E limit).\n- D2 lets USB and the 12 V supply both be plugged in while you flash the ESP32, and\n  stops USB from back-feeding the regulator output. DevKit VIN sees ~4.7 V.\n- The display runs from the DevKit 3V3 pin. Fan tach is open-collector, pulled up to 3.3 V.\n- J2: solder the second 1x15 socket into the row that matches your DevKit\n  (25.4 mm / 1.0\" is the usual one; 22.86 mm / 0.9\" on some clones)."
+	(text "Notes\n- J1: 12 V supply, 5.5 x 2.1 mm plug, centre positive. D1 drops ~0.4 V, so the fan sees ~11.6 V.\n- U1: any 7805-pinout part (1 VIN, 2 GND, 3 VOUT). Switching modules (TSR 1-2450,\n  R-78E5.0-1.0, K7805-1000R3) stay cool; an LM7805 works but runs hot. Keep total 5 V\n  capacitance under 220 uF (R-78E limit).\n- D2 lets USB and the 12 V supply both be plugged in while you flash the ESP32, and\n  stops USB from back-feeding the regulator output. DevKit VIN sees ~4.7 V.\n- The display runs from the DevKit 3V3 pin. Fan tach is open-collector, pulled up to 3.3 V.\n- J2: two 1x15 sockets, rows 25.4 mm (1.0\") apart, the wide 30-pin DevKit."
 		(exclude_from_sim no)
 		(at 17.78 153.67 0)
 		(effects

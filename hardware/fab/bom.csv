@@ -7,7 +7,7 @@
 "D2","1N5817","1","","","stops USB 5 V and this 5 V from back-feeding each other","Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal"
 "D3","green 3 mm","1","","","","LED_THT:LED_D3.0mm"
 "J1","12 V DC jack","1","Same Sky (CUI) PJ-002A, LCSC C3096082 (5.5 x 2.1 mm, centre +)","","","ventilation:BarrelJack_CUI_PJ-002A_Horizontal"
-"J2","ESP32 DevKit V1 (30-pin)","1","2x female header 1x15, 2.54 mm, 8.5 mm tall (e.g. Sullins PPTC151LFBN-RC); 2nd one in the row that fits your board","","","ventilation:ESP32_DevKit_V1_30pin_Socket"
+"J2","ESP32 DevKit V1 (30-pin)","1","2x female header 1x15, 2.54 mm, 8.5 mm tall (e.g. Sullins PPTC151LFBN-RC), rows 25.4 mm apart","","","ventilation:ESP32_DevKit_V1_30pin_Socket"
 "J3","2.4"" TFT + EC11 module","1","female header 1x12, 2.54 mm, right-angle (Sullins PPTC121LGBN-RC or Pololu 2712)","","","Connector_PinSocket_2.54mm:PinSocket_1x12_P2.54mm_Horizontal"
 "J4","Fan 4-pin","1","Molex 47053-1000 (PC fan header)","","","Connector:FanPinHeader_1x04_P2.54mm_Vertical"
 "R1","10k","1","","","tach pull-up to 3.3 V","Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"

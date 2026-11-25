@@ -49,10 +49,8 @@ Open `fan-carrier.kicad_pro`. From the project window:
 
 These are the things a computer can't check for you:
 
-1. **ESP32 row spacing.** Measure the distance between the two pin rows on your
-   DevKit, centre to centre. The usual value is **25.4 mm (1.0")**, but some
-   clones use **22.86 mm (0.9")**. The board has holes for both. Solder the
-   second socket into the matching row only.
+1. **ESP32 row spacing.** The sockets are 25.4 mm (1.0") apart, which is what
+   your DevKit measured. A narrow (22.86 mm) clone won't fit this board.
 2. **Paper fit test.** Print `fab/fit-check-print-at-100pct.pdf` at
    "Actual size / 100 %", not "fit to page". Check that the outline measures
    78 x 64 mm. Glue it to cardboard, then poke the DevKit pins, the screen
@@ -125,7 +123,7 @@ rm -f fab/fan-carrier-jlcpcb.zip && (cd fab/gerbers && zip -j ../fan-carrier-jlc
 | Ref | Part | Notes |
 | --- | --- | --- |
 | J1 | DC jack 5.5 x 2.1 mm, PCB right-angle: Same Sky (CUI) **PJ-002A** (LCSC C3096082) | Slots match its recommended layout. Generic "DC-005" jacks usually fit |
-| J2 | 2 x **female header 1x15**, 2.54 mm, 8.5 mm tall | One goes in the 1.0" or the 0.9" row (see above) |
+| J2 | 2 x **female header 1x15**, 2.54 mm, 8.5 mm tall (e.g. Sullins PPTC151LFBN-RC) | Rows 25.4 mm apart |
 | J3 | **Right-angle female header 1x12**, 2.54 mm (Sullins PPTC121LGBN-RC, Pololu #2712) | The screen plugs in here |
 | J4 | **4-pin PC fan header**, Molex 47053-1000 | Keyed, so the fan can't go in backwards |
 | U1 | **Traco TSR 1-2450** (5 V, 1 A) | Or RECOM R-78E5.0-1.0, Mornsun K7805-1000R3. An LM7805 also fits but runs hot. **Printed face (with the pin-1 dot) towards D2**, pin 1 in the square pad marked IN. Backwards, it puts 12 V on the 5 V rail |
