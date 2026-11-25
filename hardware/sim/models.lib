@@ -1,6 +1,6 @@
 * Behavioural models for fan-carrier-sim.kicad_sch (ngspice)
 
-* 7805-pinout 5 V switching module (TSR 1-2450 / R-78E): 5.0 V out once the
+* 5 V buck (AP63205 on the board), modelled as an ideal converter: 5.0 V out once the
 * input is above ~7 V, falls with the input below that. Input current is the
 * output power over 85 % efficiency, so the 12 V rail sees a realistic load.
 .subckt REG5 vin gnd vout

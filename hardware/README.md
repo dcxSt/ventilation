@@ -1,27 +1,28 @@
 # Carrier board
 
-One board that the ESP32 DevKit and the screen module plug into. A 12 V barrel
-jack powers everything, and the fan plugs into a normal PC fan header. The pins
-match `src/config.h`, so the firmware doesn't change.
+One board that the ESP32 DevKit plugs into. A 12 V barrel jack powers
+everything, the fan plugs into a normal PC fan header, and the screen module
+connects through a 12-way ribbon cable. The pins match `src/config.h`, so the
+firmware doesn't change.
 
 ![3D render](docs/render-3d.png)
 
-- 78 x 64 mm, 2 layers, all through-hole parts.
-- 12 V jack (centre +) → reverse-polarity diode (D1) → 12 V to the fan, and
-  into a 5 V switching module (U1).
-- U1's 5 V output goes through diode D2 into the DevKit `VIN` pin. D2 means
-  USB and 12 V can both be plugged in while you flash, and USB can't back-feed
-  the regulator.
+- 84 x 58.5 mm, 2 layers. Small parts are surface-mount (JLC can assemble
+  them); connectors are through-hole for strength.
+- 12 V jack (centre +) → reverse-polarity diode D1 → 12 V to the fan, and into
+  U1, an AP63205 switching regulator (fixed 5 V, up to 2 A, 32 V max input).
+  Its layout follows the datasheet: tight input-cap loop, short switch node,
+  output caps sharing the ground area, solid ground plane underneath.
+- U1's 5 V goes through D2 into the DevKit `VIN` pin. D2 means USB and 12 V can
+  both be plugged in while you flash, and USB can't back-feed the regulator.
 - The display runs from the DevKit `3V3` pin, as it does now.
 - The fan tach has a 10 kΩ pull-up to 3.3 V and a 1 kΩ series resistor into
   D13. PWM goes from D27 through 100 Ω.
-- The screen module plugs straight into the bottom edge through a right-angle
-  socket. It lies flat beside the board, screen up, the same way it sits on
-  your desk now. The screen board's top face must sit level with this board's
-  top face. Put it on standoffs the same length as the carrier's (or screw
-  both to one base plate), so it doesn't hang from the socket. Otherwise
-  pressing the knob bends the pins.
-- The board has M3 mounting holes in the corners.
+- J3 is a 1x12 header position (2.54 mm) for your own header and ribbon cable
+  to the screen module. Pin 1 (square pad) is GND, then VCC SCL SDA RES DC CS
+  BLK A B PUSH KO, the same order as the module.
+- All routing is hand-placed: the bottom layer is almost all ground plane.
+- M3 mounting holes in the corners: (4, 4), (80, 4), (4, 54.5), (80, 54.5) mm.
 
 | File | What it is |
 | --- | --- |
@@ -29,6 +30,7 @@ match `src/config.h`, so the firmware doesn't change.
 | `docs/schematic.pdf`, `docs/render-*.png` | Schematic and renders, viewable without KiCad |
 | `fab/fan-carrier-jlcpcb.zip` | Gerbers + drill files, ready to upload |
 | `fab/bom.csv` | Parts list |
+| `fab/jlc-bom.csv`, `fab/jlc-cpl.csv` | BOM and placement files for JLC assembly |
 | `fab/fit-check-print-at-100pct.pdf` | 1:1 printout for checking that the parts fit |
 | `sim/` | A separate simulation-only schematic with SPICE models |
 
@@ -53,8 +55,8 @@ These are the things a computer can't check for you:
    your DevKit measured. A narrow (22.86 mm) clone won't fit this board.
 2. **Paper fit test.** Print `fab/fit-check-print-at-100pct.pdf` at
    "Actual size / 100 %", not "fit to page". Check that the outline measures
-   78 x 64 mm. Glue it to cardboard, then poke the DevKit pins, the screen
-   header, the barrel jack and the fan header through the holes.
+   84 x 58.5 mm. Glue it to cardboard, then poke the DevKit pins, the barrel
+   jack and the fan header through the holes.
 3. **Your 12 V adapter is centre-positive.** If it's backwards, D1 blocks it
    and nothing happens, so nothing gets damaged.
 4. **Design checks.** In the PCB Editor run *Inspect → Design Rules Checker*,
@@ -84,9 +86,15 @@ simulated, so they're replaced by sources and loads.
 
 Try changing things and re-running. For example, set `R5` (the fan load) to
 50 Ω, or change `V1` to see what a slow supply does. The regulator and DevKit
-models are simple behavioural ones in `sim/models.lib`, not vendor models.
+models are simple behavioural ones in `sim/models.lib`, not vendor models. The
+buck is modelled as an ideal 85 %-efficient 5 V source, so this checks the
+power path and levels, not switching behaviour.
 
 ## Ordering (JLCPCB)
+
+The small parts are surface-mount (U1 is a tiny TSOT-23-6), so you'll almost
+certainly want JLC to assemble them: follow **Ordering assembled** below
+before checking out. Bare boards alone are for people with a hot-air station.
 
 1. Go to jlcpcb.com → **Instant Quote** and upload `fab/fan-carrier-jlcpcb.zip`.
 2. It reads the size and layer count from the files. Keep these defaults:
@@ -98,61 +106,92 @@ models are simple behavioural ones in `sim/models.lib`, not vendor models.
 PCBWay accepts the same zip. OSH Park accepts it too: upload the zip, not the
 `.kicad_pcb`.
 
-If you edit the board, the zip doesn't update by itself:
-
-1. Refill the zones (`B`), then re-run DRC.
-2. *File → Fabrication Outputs → Gerbers*. The output folder (`fab/gerbers/`)
-   and the layer list are already saved, so just click **Plot**.
-3. Click **Generate Drill Files**. Use the same folder, Excellon,
-   millimetres, PTH and NPTH in separate files, and "alternate" drill mode for
-   oval holes.
-4. Rebuild the zip.
-
-Or do all of it from `hardware/` in a terminal:
+If you edit the board, nothing in `fab/` updates by itself; regenerate all of
+it together. Refill the zones (`B`) and re-run DRC first, then from
+`hardware/` in a terminal:
 
 ```sh
 kicad-cli pcb export gerbers --check-zones --subtract-soldermask \
-  -l F.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts -o fab/gerbers/ fan-carrier.kicad_pcb
+  -l F.Cu,B.Cu,F.Paste,B.Paste,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts \
+  -o fab/gerbers/ fan-carrier.kicad_pcb
 kicad-cli pcb export drill --format excellon --excellon-units mm --excellon-separate-th \
   --excellon-oval-format alternate -o fab/gerbers/ fan-carrier.kicad_pcb
 rm -f fab/fan-carrier-jlcpcb.zip && (cd fab/gerbers && zip -j ../fan-carrier-jlcpcb.zip *)
+/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 make_jlc_files.py
 ```
+
+`make_jlc_files.py` writes the JLC BOM and placement file. It downloads JLC's
+own footprint for each part, overlays it on the board's pads, and picks the
+rotation where every pin lands on the right pad. JLC's footprints are often
+rotated differently from KiCad's, and some JLC parts number their pads
+differently (the LED's anode is pad 1 at JLC, pad 2 in KiCad). It refuses to
+write a part that doesn't fit. The GUI equivalent is *File → Fabrication
+Outputs → Gerbers* (folder and layers are already saved) and *Drill Files*,
+but the JLC files still need the script.
 
 ## Parts
 
-Small parts are surface-mount JLC **Basic** parts (no extended-part fee),
-so JLC can place them by machine. Connectors and U1 stay through-hole for
-strength.
-
-| Ref | Part | LCSC |
-| --- | --- | --- |
-| R1 / R2 / R3 / R4 | 10k / 1k / 100 Ω / 2.2k, 0603 | C25804 / C21190 / C22775 / C4190 |
-| C2 | 10 µF 25 V, 0805 | C15850 |
-| C3, C4, C5 | 22 µF 25 V, 0805 | C45783 |
-| C1 | 100 µF 35 V SMD electrolytic, 6.3 x 7.7 mm | pick an in-stock one in JLC's BOM tool |
-| D1, D2 | SS34 Schottky, SMA (band = cathode) | C8678 |
-| D3 | green LED, 0805 | C2297 |
-| J1 | DC jack 5.5 x 2.1 mm, Same Sky PJ-002A | C3096082 |
-| J2 | 2 x female header 1x15, 2.54 mm, 8.5 mm tall, rows 25.4 mm apart | pick in JLC, or hand-solder |
-| J3 | right-angle female header 1x12, 2.54 mm | pick in JLC, or hand-solder |
-| J4 | 4-pin PC fan header, Molex 47053-1000 | pick in JLC, or hand-solder |
-| U1 | Traco TSR 1-2450 (or R-78E5.0-1.0 / K7805-1000R3). Printed face towards D2 | hand-solder if JLC doesn't stock it |
-| H1–H4 | M3 screws + standoffs ≥ 5 mm (same height under the screen module) | — |
+| Ref | Part | LCSC | JLC category |
+| --- | --- | --- | --- |
+| U1 | Diodes AP63205WU-7, 5 V buck, TSOT-23-6 | C2071056 | Extended |
+| L1 | 4.7 µH, 4x4 mm, Isat 3.2 A (Changjiang FNR4030S4R7MT) | C167874 | Extended |
+| C1 | 100 µF 35 V electrolytic, 6.3 x 7.7 mm SMD | C2836437 | Extended |
+| C2, C3, C4, C5, C7 | 22 µF 25 V, 0805 | C45783 | Basic |
+| C6, C8 | 100 nF 50 V, 0603 | C14663 | Basic |
+| R1 / R2 / R3 / R4 | 10k / 1k / 100 Ω / 2.2k, 0603 | C25804 / C21190 / C22775 / C4190 | Basic |
+| D1, D2 | SS34 Schottky, SMA (band = cathode) | C8678 | Basic |
+| D3 | green LED, 0805 | C2297 | Basic |
+| J1 | DC jack 5.5 x 2.1 mm, Same Sky PJ-002A | C3096082 | through-hole |
+| J2 | 2 x female header 1x15, 2.54 mm, 8.5 mm tall | — | through-hole |
+| J4 | 4-pin PC fan header, Molex 47053-1000 | — | through-hole |
+| J3 | your own 1x12 2.54 mm header + 12-way ribbon | — | not assembled |
+| H1–H4 | M3 screws + standoffs | — | — |
 
 ## Ordering assembled (JLCPCB)
 
-Upload `fab/fan-carrier-jlcpcb.zip`, turn on **PCB Assembly** (top side), then
-upload `fab/jlc-bom.csv` and `fab/jlc-cpl.csv`. In the BOM step, fill in parts
-that have no LCSC number, or untick them to solder yourself. Check every
-part's rotation in the placement preview before paying (diode bands, LED,
-C1's + side, J1/J4 facing the board edge). Through-hole parts JLC solders
-cost extra per joint; hand-soldering the connectors and U1 is the cheapest
-option.
+1. Upload `fab/fan-carrier-jlcpcb.zip`, then turn on **PCB Assembly**:
+   Economic, top side.
+2. Upload `fab/jlc-bom.csv` and `fab/jlc-cpl.csv`. Every surface-mount part
+   should show as matched. If any C, R, D, L or U part says "won't be
+   assembled", stop and check the files.
+3. **J1** (barrel jack, C3096082) is pre-matched, and JLC will hand-solder it
+   unless you untick it. Untick it to save the through-hole fee (see below).
+4. **J2** (two DevKit sockets), **J4** (fan header) and **J3** (your ribbon
+   header) aren't in the JLC files. Solder those yourself.
+5. In the placement preview, check before paying. The placement file is
+   already corrected for JLC's footprints, so everything should line up:
+   - **U1's dot** sits on the pad next to the small silkscreen triangle: the
+     lower-right pad, with the board's USB edge at the top. If it shows anywhere
+     else, fix it. 270° there would destroy U1.
+   - **D1/D2:** D1's band faces the board's top edge; D2's band faces the
+     DevKit.
+   - **LED:** cathode on the side away from R4.
+   - **C1:** + on the left, towards D1.
+
+**Cost estimate for 5 boards** (JLC's Oct 2026 price list, Economic PCBA):
+
+| Item | Cost |
+| --- | --- |
+| Bare boards | $2 in the JLCONE app, a few dollars more on the website |
+| Setup + stencil | $8.18 + $1.53 |
+| Extended-part fees: U1, L1, C1 at $3.07 each | $9.21 |
+| Parts (~$1 per board) | ~$5 |
+| Placing ~38 joints per board | ~$0.30 |
+| **Total, connectors hand-soldered** | **≈ $25–30 + shipping** (DHL ~$15–25, plus any import tax) |
+| Optional: JLC solders J1 | + ~$4 (THT setup $3.58, plus a few cents of joints) |
+
+Two cheaper options:
+
+- **Hand-solder C1 yourself:** saves $3.07.
+- **Order 2 assembled boards instead of 5:** saves a few dollars on parts.
+
+The old through-hole regulator module version would have cost about $25–35
+more, because the module alone is $5–8 per board.
 
 ## Building and first power-up
 
-Solder the low parts first: resistors and diodes, then LED and caps, then U1,
-the jack, the fan header and the sockets.
+If JLC assembles the surface-mount parts, you only solder the connectors: the
+jack, the fan header, the two DevKit sockets, and your J3 header.
 
 Bring it up in stages, so a mistake can't take out the ESP32:
 
@@ -160,10 +199,10 @@ Bring it up in stages, so a mistake can't take out the ESP32:
    and 5 V–GND are not shorted.
 2. **12 V in, no modules.** The green LED lights. Check the DevKit socket:
    `VIN` reads about 5.0 V (D2 drops almost nothing with no load) and `3V3`
-   reads 0 V. The fan header reads about 11.8 V between pins 2 and 1. If U1
-   gets hot, unplug: it's in backwards.
+   reads 0 V. The fan header reads about 11.8 V between pins 2 and 1. If
+   anything gets hot, unplug and look for a short.
 3. **Unplug, add the ESP32.** Put the USB end at the board edge marked
    *USB end*. Power up: `3V3` now reads 3.3 V, and `VIN` drops to about
    4.7 V because D2 is now carrying current.
-4. **Unplug, add the screen and the fan.** Power up. It should behave exactly
-   like the breadboard version.
+4. **Unplug, add the screen ribbon and the fan.** Power up. It should behave
+   exactly like the breadboard version.

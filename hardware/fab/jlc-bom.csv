@@ -1,15 +1,13 @@
-"Comment","Designator","Footprint","LCSC Part #"
-"100uF 35V","C1","Capacitor_SMD:CP_Elec_6.3x7.7",""
-"10uF 25V","C2","Capacitor_SMD:C_0805_2012Metric","C15850"
-"22uF 25V","C3-C5","Capacitor_SMD:C_0805_2012Metric","C45783"
-"SS34","D1,D2","Diode_SMD:D_SMA","C8678"
-"green","D3","LED_SMD:LED_0805_2012Metric","C2297"
-"12 V DC jack","J1","ventilation:BarrelJack_CUI_PJ-002A_Horizontal","C3096082"
-"ESP32 DevKit V1 (30-pin)","J2","ventilation:ESP32_DevKit_V1_30pin_Socket",""
-"2.4"" TFT + EC11 module","J3","Connector_PinSocket_2.54mm:PinSocket_1x12_P2.54mm_Horizontal",""
-"Fan 4-pin","J4","Connector:FanPinHeader_1x04_P2.54mm_Vertical",""
-"10k","R1","Resistor_SMD:R_0603_1608Metric","C25804"
-"1k","R2","Resistor_SMD:R_0603_1608Metric","C21190"
-"100","R3","Resistor_SMD:R_0603_1608Metric","C22775"
-"2.2k","R4","Resistor_SMD:R_0603_1608Metric","C4190"
-"TSR 1-2450","U1","ventilation:Regulator_SIP3_7805",""
+Comment,Designator,Footprint,LCSC Part #
+100uF 35V,C1,CP_Elec_6.3x7.7,C2836437
+22uF 25V,"C2,C3,C4,C5,C7",C_0805_2012Metric,C45783
+100nF,"C6,C8",C_0603_1608Metric,C14663
+SS34,"D1,D2",D_SMA,C8678
+green,D3,LED_0805_2012Metric,C2297
+12 V DC jack,J1,BarrelJack_CUI_PJ-002A_Horizontal,C3096082
+4.7uH,L1,L_Changjiang_FNR4030S,C167874
+10k,R1,R_0603_1608Metric,C25804
+1k,R2,R_0603_1608Metric,C21190
+100,R3,R_0603_1608Metric,C22775
+2.2k,R4,R_0603_1608Metric,C4190
+AP63205WU-7,U1,TSOT-23-6,C2071056

@@ -9,3 +9,6 @@ fp-info-cache
 *.lck
 \#auto_saved_files\#
 _autosave-*
+
+# JLC footprint cache written by hardware/make_jlc_files.py
+hardware/fab/.jlc-footprints/

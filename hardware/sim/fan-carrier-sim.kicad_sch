@@ -2512,7 +2512,7 @@
 		)
 		(uuid "aff8d6b4-1331-5da1-9cb7-a0c93405e89f")
 	)
-	(text "Power path: 12 V jack -> D1 -> 5 V module -> D2 -> DevKit VIN -> 3.3 V"
+	(text "Power path: 12 V jack -> D1 -> AP63205 buck -> D2 -> DevKit VIN -> 3.3 V"
 		(exclude_from_sim no)
 		(at 13.97 24.13 0)
 		(effects
@@ -2791,7 +2791,7 @@
 				)
 			)
 		)
-		(property "Value" "1N5819"
+		(property "Value" "SS34"
 			(at 48.26 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3283,7 +3283,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "22u"
 			(at 76.2 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3829,7 +3829,7 @@
 				)
 			)
 		)
-		(property "Value" "TSR 1-2450 (behavioural)"
+		(property "Value" "AP63205 buck (behavioural)"
 			(at 111.76 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4222,7 +4222,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47u"
+		(property "Value" "22u"
 			(at 134.62 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4490,7 +4490,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u"
+		(property "Value" "44u"
 			(at 144.78 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4736,6 +4736,17 @@
 			)
 		)
 	)
+	(text "C4 = the board's\nC4 + C7"
+		(exclude_from_sim no)
+		(at 145.41 64.77 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "315356d8-e645-5f48-8793-f00a934fa929")
+	)
 	(symbol
 		(lib_id "Device:R")
 		(at 152.4 53.34 0)
@@ -4837,7 +4848,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b5d5654f-19ee-5ef4-b74a-2b4ac7578a47")
+		(uuid "bb054fcb-a85d-5e71-9ef1-a40f7f29f2bc")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -5037,7 +5048,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "bb054fcb-a85d-5e71-9ef1-a40f7f29f2bc")
+		(uuid "826267a7-f461-52a4-922b-7d086d8753af")
 	)
 	(wire
 		(pts
@@ -5048,7 +5059,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "826267a7-f461-52a4-922b-7d086d8753af")
+		(uuid "feac7cc7-827a-5e17-bdfe-6ecd3009fbb6")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5148,7 +5159,7 @@
 				)
 			)
 		)
-		(property "Value" "1N5817"
+		(property "Value" "SS34"
 			(at 175.26 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5202,7 +5213,7 @@
 				)
 			)
 		)
-		(property "Sim.Params" "is=31.7u rs=0.051 n=1.373 cjo=190p mj=0.3 eg=0.69 xti=2 bv=20 ibv=1m"
+		(property "Sim.Params" "is=31.7u rs=0.051 n=1.373 cjo=190p mj=0.3 eg=0.69 xti=2 bv=40 ibv=1m"
 			(at 175.26 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -5248,7 +5259,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "feac7cc7-827a-5e17-bdfe-6ecd3009fbb6")
+		(uuid "96083cc1-b926-51b3-b5a0-0bdf446febfe")
 	)
 	(symbol
 		(lib_id "power:+5V")
@@ -5337,7 +5348,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "96083cc1-b926-51b3-b5a0-0bdf446febfe")
+		(uuid "2c0c6b77-3882-55ba-b8f5-c8f96ae1aad3")
 	)
 	(label "ESP_VIN"
 		(at 181.61 45.72 0)
@@ -5348,7 +5359,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "468c9896-0c4b-5de0-bcc4-760324ee4d33")
+		(uuid "9896df59-cdf3-5858-af46-508999d6e67d")
 	)
 	(symbol
 		(lib_id "ventilation:Regulator_5V_SIP3")
@@ -5485,7 +5496,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "eaa35c96-69ac-5602-ba57-d5a60e12f17e")
+		(uuid "984018ee-d4d8-5ff2-8287-97572faec524")
 	)
 	(label "ESP_VIN"
 		(at 205.74 45.72 180)
@@ -5496,7 +5507,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c5aa3246-366e-5d29-b296-73353d492576")
+		(uuid "2025b547-0d11-52a6-8b3c-18a792236bde")
 	)
 	(wire
 		(pts
@@ -5507,7 +5518,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "763cf986-a2e5-5de2-9326-140fdb1f5729")
+		(uuid "b978646e-0d30-5753-bcb3-e57f0ab0dd77")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5595,7 +5606,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b978646e-0d30-5753-bcb3-e57f0ab0dd77")
+		(uuid "8f36cd2c-85eb-59b8-a094-39b82a39c1b2")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -5776,7 +5787,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "8f36cd2c-85eb-59b8-a094-39b82a39c1b2")
+		(uuid "55f732a5-2ee7-59fe-b6f5-3e8db31dc031")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -5864,7 +5875,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "55f732a5-2ee7-59fe-b6f5-3e8db31dc031")
+		(uuid "a8ac05ad-d7c2-5452-8e6d-04bf944a6206")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6044,7 +6055,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a8ac05ad-d7c2-5452-8e6d-04bf944a6206")
+		(uuid "a3d576c5-d137-56ac-b798-bcd24ba9828d")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -6132,7 +6143,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a3d576c5-d137-56ac-b798-bcd24ba9828d")
+		(uuid "a59f154f-c242-5be6-bb35-ac7f7bde46bf")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6220,7 +6231,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "440aef7c-1648-519a-9ecc-b79f379b9e24")
+		(uuid "ceb50703-31ae-5658-9d46-4af25e777fa0")
 	)
 	(rectangle
 		(start 12.7 96.52)
@@ -6233,7 +6244,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "a274b1e4-ea07-57d0-8f35-24c41998926d")
+		(uuid "fabf3d0b-06f6-5d5a-be94-85065145299c")
 	)
 	(text "Fan tach -> D13 (open collector, 2 pulses/rev)"
 		(exclude_from_sim no)
@@ -6245,7 +6256,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "9bbeb1b6-2ccb-5f6d-879f-327958042b31")
+		(uuid "77e2c22b-6a1b-5191-a2d5-a2c99e351af4")
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:VPULSE")
@@ -6381,7 +6392,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "581626f4-46d2-5ab2-be4f-eea845188b28")
+		(uuid "d8aacc6b-74b6-5f7d-bf34-4f13afa74464")
 	)
 	(label "TACH_DRIVE"
 		(at 25.4 124.46 90)
@@ -6392,7 +6403,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "232e73d7-faa7-5814-a5e1-4e8fdc07dff2")
+		(uuid "8f2018c8-07bb-5089-9226-4ed20bddd84c")
 	)
 	(wire
 		(pts
@@ -6403,7 +6414,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "66560cbc-0583-52d5-bef8-1a0748d9c95b")
+		(uuid "113fe8f9-0aff-57b1-9974-463d5261aa7f")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6491,7 +6502,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "e6a85db4-5ee4-5b24-9a7e-fbe84ee15f14")
+		(uuid "ffa664fb-0581-52a1-846e-a99cb6ef1716")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6592,7 +6603,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4ca0167e-87c8-5fb0-9c32-bd459aab0448")
+		(uuid "dd2c2686-0c2c-5a53-ae5d-8fecf7aeb683")
 	)
 	(label "TACH_DRIVE"
 		(at 41.91 121.92 180)
@@ -6603,7 +6614,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "da1347a5-b59e-517c-aaa7-c03fa0a37cfd")
+		(uuid "a3d47973-c413-558e-8f7c-5707790c8a07")
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:NMOS")
@@ -6742,7 +6753,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "45e972c0-6519-537c-8051-b336a557d76a")
+		(uuid "7779a84d-a4d9-552a-bbd9-8c435175438d")
 	)
 	(wire
 		(pts
@@ -6753,7 +6764,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7779a84d-a4d9-552a-bbd9-8c435175438d")
+		(uuid "4cc72d2d-361b-5ad4-8573-c1865141e1e4")
 	)
 	(label "FAN_TACH"
 		(at 63.5 114.3 90)
@@ -6764,7 +6775,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fbad99b8-efa0-5ad6-8fd4-8349266bb453")
+		(uuid "279bd3e4-6be3-599f-a368-2d4f2d4fc3b6")
 	)
 	(wire
 		(pts
@@ -6775,7 +6786,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f88937af-fb83-562f-bc74-5c7ae0dfa710")
+		(uuid "3c531f8a-cde2-5f4e-8d65-e2f6a7dcf010")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -6955,7 +6966,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "3c531f8a-cde2-5f4e-8d65-e2f6a7dcf010")
+		(uuid "7bbca8fc-5f85-5916-a0ff-96dd95017e91")
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -7133,7 +7144,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7bbca8fc-5f85-5916-a0ff-96dd95017e91")
+		(uuid "7ba43f00-dc03-5532-b8cf-fae0e9098508")
 	)
 	(wire
 		(pts
@@ -7144,7 +7155,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7ba43f00-dc03-5532-b8cf-fae0e9098508")
+		(uuid "840852d4-1d26-53fa-964d-0e4bd0db5598")
 	)
 	(label "FAN_TACH"
 		(at 80.01 129.54 0)
@@ -7155,7 +7166,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6ab3b536-46d4-5892-90f5-d521858c1860")
+		(uuid "3cd85b30-5960-548c-881f-013d25982adb")
 	)
 	(wire
 		(pts
@@ -7166,13 +7177,13 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "502b40f4-48f5-5036-b96f-0354b60afd31")
+		(uuid "1596176e-dafa-5d66-abb9-ac7d770b96ea")
 	)
 	(junction
 		(at 88.9 129.54)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "e9f6edfa-0c14-58b4-83d6-6c9d6965227a")
+		(uuid "18a2ba24-b8d8-5d0b-af7f-f9e4fbd523f9")
 	)
 	(wire
 		(pts
@@ -7183,7 +7194,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b9f06ea3-5be9-594e-953b-b1f28ddfdde5")
+		(uuid "b08c14b4-18f8-58b5-991e-d3cb97720720")
 	)
 	(label "TACH"
 		(at 107.95 129.54 0)
@@ -7194,7 +7205,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "01a87304-483b-52de-a2a7-df6fcb9b6818")
+		(uuid "fba8b9c7-ec8d-5674-aab6-37b1fdddb0e2")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -7297,7 +7308,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7036130e-91ae-58a4-ade0-8767887f3888")
+		(uuid "bb96d019-db35-5385-9b8d-c8988c4538e2")
 	)
 	(label "TACH"
 		(at 116.84 135.89 90)
@@ -7308,7 +7319,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9b944cd2-2b50-5fe6-91e9-8be1aa74b04d")
+		(uuid "5e4aed55-9728-54bf-a77b-001ccc9da548")
 	)
 	(wire
 		(pts
@@ -7319,7 +7330,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "015a058f-210d-512d-99c8-1b80764140cc")
+		(uuid "a6419c67-e42f-5754-810e-092dfc9e23c0")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7407,7 +7418,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "fb630723-f6fd-5c4a-a529-47bbd265f7e1")
+		(uuid "d84175c0-aeba-56fa-bd57-82d7f4190ae2")
 	)
 	(rectangle
 		(start 144.78 96.52)
@@ -7420,7 +7431,7 @@
 		(fill
 			(type none)
 		)
-		(uuid "95e3ee2f-07c6-5861-af39-3e212ace21c4")
+		(uuid "4833a995-fa64-5e5a-8db7-cf0ef70b26ad")
 	)
 	(text "D27 -> fan PWM input (25 kHz)"
 		(exclude_from_sim no)
@@ -7432,7 +7443,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "639c7e47-b13e-5eee-9c2f-a46222e7e15d")
+		(uuid "ad002390-ced0-5c25-953c-29cbc484369f")
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:VPULSE")
@@ -7568,7 +7579,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "408b97d8-f831-5c46-b66c-77b9ba363302")
+		(uuid "1d2b17a8-718e-5a97-b9ad-b49297847900")
 	)
 	(label "PWM"
 		(at 157.48 124.46 90)
@@ -7579,7 +7590,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "02489d69-8832-5c02-9bd2-239c931982e8")
+		(uuid "bef4230a-57c9-5a0c-9812-96d774c70920")
 	)
 	(wire
 		(pts
@@ -7590,7 +7601,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "5c421379-c41c-5286-8f54-8247f319c37b")
+		(uuid "c3cb261c-1ec8-56e2-9cde-5e81040f186e")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7678,7 +7689,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "891f9f38-9e59-5049-8cb0-0d70baf2e38a")
+		(uuid "c15e4472-4688-5056-8ee0-79c8f533a956")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -7779,7 +7790,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "b47dc598-4a16-5ad3-8673-d7513b2e6081")
+		(uuid "cd12e5c0-8a10-5cbc-a1a5-c67f373fefe5")
 	)
 	(label "PWM"
 		(at 184.15 121.92 180)
@@ -7790,7 +7801,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "481280cb-e65c-54ae-9120-4dfdaf64ca79")
+		(uuid "20206de6-a5ab-584f-8ce7-815305856dcc")
 	)
 	(wire
 		(pts
@@ -7801,7 +7812,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "7ebfa461-3e05-5899-bf6c-ae5cfa3d6ae8")
+		(uuid "b9d55f02-db88-521b-8aa3-784b2a914bc3")
 	)
 	(label "FAN_PWM"
 		(at 196.85 121.92 0)
@@ -7812,7 +7823,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ed219c41-dd42-5fdc-836e-ef3ed4ee13a1")
+		(uuid "6d23ecdb-484d-5e25-8535-ad72fc7a0150")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -7915,7 +7926,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "422bdd63-a1a1-5f3f-9b77-2e3cbe1304fb")
+		(uuid "1c520df3-1ddc-540b-a0c0-0e74aedc022c")
 	)
 	(label "FAN_PWM"
 		(at 208.28 130.81 90)
@@ -7926,7 +7937,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5d3f35eb-d3da-5748-84f7-3136abab62bd")
+		(uuid "e7d5161e-fe03-5ac2-84db-1313898c2c22")
 	)
 	(wire
 		(pts
@@ -7937,7 +7948,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f89358eb-497f-5d58-a674-cd5f125ec385")
+		(uuid "5f8b2e18-b719-5c6a-b334-d3a2722e8699")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8025,7 +8036,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "7ab2733f-6f95-5907-996c-a416cb60a504")
+		(uuid "d5383cb6-6788-50e7-8cb6-e86d65cdb4bb")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -8128,7 +8139,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "f66faca4-f722-50ef-84f8-a8dbdd37c07a")
+		(uuid "ba836d3b-464c-547e-a511-7c2cfc5538a5")
 	)
 	(label "FAN_5V"
 		(at 233.68 110.49 90)
@@ -8139,7 +8150,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6c90dd1f-c7f5-5959-b0b5-fe5ff116fa84")
+		(uuid "b3c59eb3-9749-5dfd-86b0-c00004f4444f")
 	)
 	(wire
 		(pts
@@ -8150,7 +8161,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "759d02db-2b28-52ec-a336-c089a8c33222")
+		(uuid "7564c68c-b0a7-58a8-b949-3ff55342aa62")
 	)
 	(label "FAN_PWM"
 		(at 233.68 123.19 270)
@@ -8161,7 +8172,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "20d59078-0297-526b-8712-59ff487edc87")
+		(uuid "d5abdde6-fe16-5d6e-b9fb-26a0de6f4808")
 	)
 	(text "fan's internal\npull-up (assumed)"
 		(exclude_from_sim no)
@@ -8172,7 +8183,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "c0c302cc-0140-5872-ba36-98b3223ce9e6")
+		(uuid "2c2802db-f0a5-5c4c-84f2-89444812594c")
 	)
 	(symbol
 		(lib_id "Simulation_SPICE:VDC")
@@ -8308,7 +8319,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "4c2fc728-9037-5af7-85d8-429afa930247")
+		(uuid "24311168-0ad3-533c-ba60-b1f224c2bbd6")
 	)
 	(label "FAN_5V"
 		(at 256.54 124.46 90)
@@ -8319,7 +8330,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8e30160f-934c-5635-8404-de9566de5239")
+		(uuid "8f2c7e5b-8707-595d-be5c-8bd1633c1ee5")
 	)
 	(wire
 		(pts
@@ -8330,7 +8341,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "abc978e8-9345-5be2-8ecb-6eee525ee99b")
+		(uuid "5d240837-c69c-50d1-bb08-8247fe84aa89")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8418,7 +8429,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "026c2be0-a283-56f4-96ea-e2f420a0d9aa")
+		(uuid "02515e6e-a401-53a3-b44f-7b8f630d8856")
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -8506,7 +8517,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "9b8d98c6-ad7c-5978-aea7-7af657a8e2a9")
+		(uuid "721b6b2d-77c5-5f00-a1f0-9520be29143a")
 	)
 	(symbol
 		(lib_id "power:+12V")
@@ -8671,7 +8682,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "721b6b2d-77c5-5f00-a1f0-9520be29143a")
+		(uuid "a7cc78ca-4ab9-5188-9ad3-d8f41daf6bb5")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -8836,7 +8847,7 @@
 			(width 0)
 			(type default)
 		)
-		(uuid "a7cc78ca-4ab9-5188-9ad3-d8f41daf6bb5")
+		(uuid "acd33d9e-594b-56ea-9ded-04e1e3d337d5")
 	)
 	(label "ESP_VIN"
 		(at 194.31 35.56 270)
@@ -8847,7 +8858,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "61b5e19b-1caa-524c-acba-3336129692f0")
+		(uuid "5cf4ec19-0b12-5e46-a5c1-a68407b0d69b")
 	)
 	(text ".tran 1u 60m"
 		(exclude_from_sim no)
@@ -8859,7 +8870,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "e904ef70-75c3-53d3-8489-b32e8f95e0f1")
+		(uuid "d1b529f9-584a-56e6-b814-1daeb248e586")
 	)
 	(text "Run: Inspect > Simulator > Run (the .tran line on the left is the analysis). Then click Probe\nand click wires, or tick signals in the Signals list:\nV(+12V), V(+5V), V(ESP_VIN), V(+3V3) for power-up; V(TACH) for the tach; V(FAN_PWM) for PWM.\nExpect: +12V ~11.7 V, +5V 5.0 V, ESP_VIN ~4.7 V, +3V3 3.3 V; TACH swings 0-3.3 V at 50 Hz;\nFAN_PWM low ~0.05 V, high ~3.3 V. Models: models.lib (behavioural, not vendor models)."
 		(exclude_from_sim no)
@@ -8870,7 +8881,7 @@
 			)
 			(justify left top)
 		)
-		(uuid "d1b529f9-584a-56e6-b814-1daeb248e586")
+		(uuid "91db570e-2378-5f9d-857e-1ed03b7e98c1")
 	)
 	(sheet_instances
 		(path "/"
